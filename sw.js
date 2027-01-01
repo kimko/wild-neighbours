@@ -1,6 +1,6 @@
 // Keeps the whole game on the device, so it opens without a connection.
 // VERSION must change whenever a file changes. Then the next visit online fetches the new game.
-const VERSION = 'bc5984d461', PREFIX = 'wild-neighbours-', CACHE = PREFIX + VERSION;
+const VERSION = '52e74faf4e', PREFIX = 'wild-neighbours-', CACHE = PREFIX + VERSION;
 const FILES = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 addEventListener('install', e => e.waitUntil((async () => {
   const cache = await caches.open(CACHE);

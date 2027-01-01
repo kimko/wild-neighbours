@@ -28,9 +28,9 @@ main{max-width:1000px;margin:auto;padding:10px 16px 20px;display:grid;gap:8px;gr
 header{display:flex;align-items:center;justify-content:space-between;gap:12px}
 h1{font-size:clamp(26px,6vw,42px);line-height:1.05;font-weight:800}
 #rules{background:var(--tray);color:var(--on);min-height:44px;padding:0 18px;border-radius:22px;font-weight:700}
-.levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--tray);color:var(--on);border-radius:14px;padding:4px}
+.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.15fr);background:var(--tray);color:var(--on);border-radius:14px;padding:4px}
 .levels button{min-height:44px;background:none;border-radius:11px;font-weight:700;font-size:clamp(14px,3.8vw,16px);padding:0}
-.levels [aria-pressed=true]{background:var(--on);color:#12302a}
+.levels button:last-child{line-height:1.05}.levels [aria-pressed=true]{background:var(--on);color:#12302a}
 </style>
 <svg class="hills" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
 <path fill="var(--far)" d="M0 38C12 24 22 26 34 36S58 20 72 28s18 8 28 2V100H0Z"/>
@@ -38,7 +38,7 @@ h1{font-size:clamp(26px,6vw,42px);line-height:1.05;font-weight:800}
 <path fill="var(--near)" d="M0 80c20-10 42-8 60-2s28 2 40-4V100H0Z"/></svg>
 <main>
 <header><h1>Wild neighbours</h1><button id="rules">Rules</button></header>
-<div class="levels" id="levels" role="group" aria-label="Difficulty"></div>
+<div class="levels" id="levels" role="group" aria-label="Game mode"></div>
 
 <style>
 #board{display:block;width:100%;max-width:560px;margin:auto;user-select:none;-webkit-user-select:none}
@@ -56,21 +56,22 @@ h1{font-size:clamp(26px,6vw,42px);line-height:1.05;font-weight:800}
 .t b{position:absolute;right:0;top:-3px;min-width:24px;height:24px;line-height:25px;border-radius:12px;background:var(--on);color:#12302a;font-size:15px}
 .t:disabled{opacity:.28;cursor:default}.t.on b{background:var(--sun)}
 #tray[hidden]{display:none}
+#tray.queue{grid-template-columns:1.35fr 1fr 1fr;align-items:end;gap:10px;text-align:center;font-size:14px;line-height:1.25}.queue .t{cursor:default}.queue .t svg{max-width:104px}.queue .t:not(:first-child) svg{max-width:78px}.queue .t:first-child{font-weight:700;font-size:15px}
 #back{grid-column:1/-1;min-height:44px;border-radius:12px;background:var(--rim);font-weight:700}
-.acts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.acts{display:flex;flex-wrap:wrap;gap:6px}.acts button{flex:1 1 0}.acts [hidden]{display:none}
 .acts button{min-height:48px;border-radius:14px;background:var(--tray);color:var(--on);font-weight:700;font-size:clamp(14px,3.8vw,16px);padding:0 2px;line-height:1.1;box-shadow:inset 0 0 0 1.5px var(--rim)}
 .acts button:disabled{color:#8fb3a3;cursor:default}.acts #fresh{background:var(--sun);color:#12302a;box-shadow:none}
 .foot{color:var(--on);background:var(--deep);border-radius:16px;padding:8px 12px 12px;font-size:15px}#count{text-align:center;padding-bottom:8px}
 .share{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 6px;align-items:center}.share span{grid-column:1;font-size:14px;line-height:1.2;color:#bcd6c6}
 #code{white-space:nowrap;grid-column:1;font-size:18px;line-height:1.2;font-variant-numeric:tabular-nums;user-select:all;-webkit-user-select:all}#code.none{font-size:14px;font-weight:500;white-space:normal}
 .share button,.row button{min-height:44px;border-radius:12px;background:var(--rim);color:var(--on);font-weight:700;font-size:15px;padding:0 12px}.share button{grid-row:1/3}#copy{grid-column:2;min-width:74px}#enter{grid-column:3}.share button:disabled{opacity:.45;cursor:default}
-@media(min-width:700px){main{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px 24px;padding-top:18px}header,.levels{grid-column:1/-1}.side{align-content:center;gap:12px}.share{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.share span{grid-column:1;align-self:center}.share #code{grid-column:2;text-align:right}.share #copy{grid-area:2/1}.share #enter{grid-area:2/2}.acts{grid-template-columns:repeat(6,minmax(0,1fr))}.acts button{grid-column:span 2}.acts button:nth-child(n+4){grid-column:span 3}#tray{gap:12px 8px;grid-template-columns:repeat(auto-fill,minmax(74px,1fr))}#board{max-height:calc(100dvh - 150px);min-height:400px}}
+@media(min-width:700px){main{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px 24px;padding-top:18px}header,.levels{grid-column:1/-1}.side{align-content:center;gap:12px}.share{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.share span{grid-column:1;align-self:center}.share #code{grid-column:2;text-align:right}.share #copy{grid-area:2/1}.share #enter{grid-area:2/2}.acts button{flex-basis:30%}.four button{flex-basis:45%}#tray{gap:12px 8px;grid-template-columns:repeat(auto-fill,minmax(74px,1fr))}#board{max-height:calc(100dvh - 150px);min-height:400px}}
 </style>
 <svg id="board" viewBox="0 0 432 472" role="group" aria-label="Board with 19 spaces"></svg>
 <div class="side">
 <div id="say" role="status" aria-live="polite"></div>
 <div id="tray" role="group" aria-label="Tiles to place"></div>
-<div class="acts"><button id="undo">Undo</button><button id="hint">Hint</button><button id="reset">Reset</button><button id="solve">Solution</button><button id="fresh">New</button></div>
+<div class="acts" id="acts"><button id="swap" hidden>Swap</button><button id="finish" hidden>Finish</button><button id="undo">Undo</button><button id="hint">Hint</button><button id="reset">Reset</button><button id="solve">Solution</button><button id="fresh">New</button></div>
 <div class="foot"><div id="count"></div><div class="share"><span>Puzzle code</span><b id="code"></b><button id="copy">Copy</button><button id="enter">Enter code</button></div></div>
 </div>
 </main>
@@ -85,7 +86,7 @@ h2{font-size:26px;line-height:1.1}h3{font-size:19px;margin:18px 0 6px}
 .in li{margin:5px 0}.in ul{padding-left:20px}
 #guide{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 20px}
 #guide li{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:8px;margin:0;padding:6px 0;border-top:1px solid light-dark(#cfdfbd,#2b5545);line-height:1.25}
-#guide i{font-style:normal;font-size:28px}
+#guide small{white-space:nowrap;font-size:14px;opacity:.8}#guide i{font-style:normal;font-size:28px}
 </style>
 <style>
 #ask{width:min(420px,calc(100vw - 24px))}#ask .in{display:grid;gap:12px}
@@ -104,8 +105,10 @@ h2{font-size:26px;line-height:1.1}h3{font-size:19px;margin:18px 0 6px}
 <ul><li><b>1💧</b> means at least 1 water next to it. More is fine.</li><li><b style="color:light-dark(#b3170c,#ff9c8f)">0💧</b> means no water next to it.</li><li>Tiles it doesn't mention can sit next to it freely.</li><li>A tile counts only as itself. A frog on grass isn't a meadow, and a reed isn't water.</li></ul>
 <h3>Playing</h3>
 <ul><li>Tap a tile, then a space. Or tap the space first.</li><li>Tap a placed tile to move it, swap it or put it back.</li><li>Tiles marked 🔒 can't move, but their requirements count too.</li><li>A red edge marks a tile with a banned neighbour, or one that is surrounded and still missing something.</li><li>Each puzzle has exactly one solution.</li></ul>
+<h3>One at a Time</h3>
+<ul><li>Start with an empty board and place 19 tiles one by one. You see the current tile and the next two.</li><li>Tap a space to preview the tile, then tap it again to place it for good.</li><li>Twice per game, you can swap two tiles on the board. Each unused swap is worth 3 points.</li><li>At the end, each satisfied tile scores the points shown in the list below. The others score nothing.</li><li>A layout that satisfies every tile always exists.</li><li>Your best score counts first tries only, since a second try with the same code is easier.</li></ul>
 <h3>Codes and time</h3>
-<ul><li>Each puzzle has a code. Whoever enters the same code in this game gets the same puzzle.</li><li>The clock runs out of sight and pauses while you're away. You see your time when you solve the puzzle.</li><li>Undo and Reset don't turn the clock back.</li></ul>
+<ul><li>Each puzzle has a code. Whoever enters the same code gets the same puzzle, or the same tiles in the same order in One at a Time.</li><li>In the four puzzle levels, a hidden clock runs while you play and pauses while you're away. You see your time when you solve the puzzle.</li><li>Undo and Reset don't turn the clock back.</li></ul>
 <h3>The 14 tiles</h3><ul id="guide"></ul></div></dialog>
 
 <script>
@@ -113,22 +116,22 @@ h2{font-size:26px;line-height:1.1}h3{font-size:19px;margin:18px 0 6px}
 /*ENGINE-START*/
 // Rules, solver and puzzle generator. Self-contained: the page also runs it in a Web Worker.
 const engine = function () {
-  // Each requirement is [type, n]. n = 0 bans that type, otherwise n is the minimum.
+  // Each requirement is [type, n]. n = 0 bans that type, otherwise n is the minimum. pts: value in One at a Time.
   const T = {
-    meadow:   { e: '🌱', n: 'Meadow', box: 8, req: [] },
-    water:    { e: '💧', n: 'Water', box: 6, req: [], wet: 1 },
-    reed:     { e: '🌾', n: 'Reed', box: 3, req: [['water', 1], ['meadow', 1]], wet: 1 },
-    frog:     { e: '🐸', n: 'Frog', box: 2, req: [['water', 1], ['reed', 1]] },
-    fish:     { e: '🐟', n: 'Fish', box: 1, req: [['water', 3]], wet: 1 },
-    flower:   { e: '🌼', n: 'Flower', box: 2, req: [['reed', 2]] },
-    bee:      { e: '🐝', n: 'Bee', box: 2, req: [['flower', 1]] },
-    tree:     { e: '🌲', n: 'Tree', box: 5, req: [['tree', 1], ['water', 0]] },
-    mountain: { e: '⛰️', n: 'Mountain', box: 1, req: [['water', 0], ['reed', 0]] },
-    snake:    { e: '🐍', n: 'Snake', box: 2, req: [['meadow', 1], ['frog', 1]] },
-    buzzard:  { e: '🦅', n: 'Buzzard', box: 1, req: [['snake', 1], ['tree', 1]] },
-    hare:     { e: '🐇', n: 'Hare', box: 3, req: [['meadow', 2], ['hare', 1]] },
-    fox:      { e: '🦊', n: 'Fox', box: 1, req: [['hare', 2], ['tree', 1]] },
-    bear:     { e: '🐻', n: 'Bear', box: 1, req: [['bee', 1], ['mountain', 1]] }
+    meadow:   { e: '🌱', n: 'Meadow', box: 8, pts: 1, req: [] },
+    water:    { e: '💧', n: 'Water', box: 6, pts: 1, req: [], wet: 1 },
+    reed:     { e: '🌾', n: 'Reed', box: 3, pts: 2, req: [['water', 1], ['meadow', 1]], wet: 1 },
+    frog:     { e: '🐸', n: 'Frog', box: 2, pts: 3, req: [['water', 1], ['reed', 1]] },
+    fish:     { e: '🐟', n: 'Fish', box: 1, pts: 4, req: [['water', 3]], wet: 1 },
+    flower:   { e: '🌼', n: 'Flower', box: 2, pts: 3, req: [['reed', 2]] },
+    bee:      { e: '🐝', n: 'Bee', box: 2, pts: 4, req: [['flower', 1]] },
+    tree:     { e: '🌲', n: 'Tree', box: 5, pts: 2, req: [['tree', 1], ['water', 0]] },
+    mountain: { e: '⛰️', n: 'Mountain', box: 1, pts: 2, req: [['water', 0], ['reed', 0]] },
+    snake:    { e: '🐍', n: 'Snake', box: 2, pts: 4, req: [['meadow', 1], ['frog', 1]] },
+    buzzard:  { e: '🦅', n: 'Buzzard', box: 1, pts: 5, req: [['snake', 1], ['tree', 1]] },
+    hare:     { e: '🐇', n: 'Hare', box: 3, pts: 3, req: [['meadow', 2], ['hare', 1]] },
+    fox:      { e: '🦊', n: 'Fox', box: 1, pts: 5, req: [['hare', 2], ['tree', 1]] },
+    bear:     { e: '🐻', n: 'Bear', box: 1, pts: 6, req: [['bee', 1], ['mountain', 1]] }
   };
   const K = Object.keys(T);
   // Spaces: 5 columns of 3, 4, 5, 4, 3. y is measured from the middle row.
@@ -137,7 +140,10 @@ const engine = function () {
     const dc = Math.abs(p.c - q.c), dy = Math.abs(p.y - q.y);
     return (dc === 0 && dy === 1) || (dc === 1 && dy === .5) ? [i] : [];
   }));
-  const LEVELS = [['Easy', 6, 7], ['Medium', 8, 9], ['Hard', 10, 11], ['Expert', 12, 13], ['Master', 14, 16]];
+  const MODES = ['Easy', 'Medium', 'Hard', 'Expert', 'One at a Time'], ONE = 4;
+  // Fewest and most empty spaces. A puzzle's grade is part of its code, so these never change place. Easy is grade 1:
+  // grade 0 was the first version's Easy, which only old codes still open.
+  const GRADES = [[6, 7], [8, 9], [10, 11], [12, 13], [14, 16]];
 
   // Can space i still work out, given the spaces that are empty around it?
   const possible = (b, i) => {
@@ -149,27 +155,30 @@ const engine = function () {
     });
   };
   // Requirements to mark as broken: a banned neighbour at once, a missing one once space i is surrounded.
+  const happy = (b, i) => !!b[i] && T[b[i]].req.every(([x, k]) => { const c = N[i].filter(n => b[n] === x).length; return k ? c >= k : c === 0; });
+  const score = b => b.reduce((sum, t, i) => sum + (happy(b, i) ? T[t].pts : 0), 0);
   const broken = (b, i) => !b[i] ? [] : T[b[i]].req.filter(([x, k]) => {
     const c = N[i].filter(n => b[n] === x).length;
     return k ? c < k && N[i].every(n => b[n]) : c > 0;
   });
-  // Puzzle codes: level letter, 6-character seed, check character, e.g. S-7K3F9QX. No 0/O or 1/I/L.
-  // The same code must always give the same puzzle. So any change to T, P, LEVELS, solve or generate breaks
-  // old codes, unless the old settings are kept for them (for instance under new level letters).
-  const A = '23456789ABCDEFGHJKMNPQRSTUVWXYZ', LETTERS = 'EMHXS';
-  const check = (level, seed) => A[[...seed].reduce((sum, ch, i) => sum + A.indexOf(ch) * (i + 2), level) % 31];
-  const newCode = level => { let seed = ''; while (seed.length < 6) seed += A[Math.random() * 31 | 0]; return `${LETTERS[level]}-${seed}${check(level, seed)}`; };
-  // Finds a code in any text, such as a pasted message. Gives { code, level, seed } or null.
+  // Codes: two letters for the mode, a 6-character seed and a check character, e.g. HA-7K3F9QX. No 0/O or 1/I/L in the seed.
+  // Codes from before the levels were renamed have one letter and still work.
+  // The same code must always give the same puzzle. So any change to T, P, GRADES, solve or generate breaks
+  // old codes, unless the old settings are kept for them (for instance under new letters).
+  const A = '23456789ABCDEFGHJKMNPQRSTUVWXYZ', NEW = ['EA', 'ME', 'HA', 'EX', 'AT'], OLD = 'EMHXS';
+  const check = (start, seed) => A[[...seed].reduce((sum, ch, i) => sum + A.indexOf(ch) * (i + 2), start) % 31];
+  const newCode = mode => { let seed = ''; while (seed.length < 6) seed += A[Math.random() * 31 | 0]; return `${NEW[mode]}-${seed}${check(5 + mode, seed)}`; };
+  // Finds a code in any text, such as a pasted message. Gives { code, mode, grade, seed } or null.
   const parse = text => {
-    for (const m of String(text).toUpperCase().matchAll(/(?:^|[^A-Z0-9])([EMHXS])\s?[-\u2010-\u2015]?\s?([2-9A-HJKMNP-Z]{6})([2-9A-HJKMNP-Z])(?![A-Z0-9])/g)) {
-      const level = LETTERS.indexOf(m[1]);
-      if (check(level, m[2]) === m[3]) return { code: `${m[1]}-${m[2]}${m[3]}`, level, seed: m[2] };
+    for (const [, head, seed, ch] of String(text).toUpperCase().matchAll(/(?:^|[^A-Z0-9])(EA|ME|HA|EX|AT|[EMHXS])\s?[-\u2010-\u2015]?\s?([2-9A-HJKMNP-Z]{6})([2-9A-HJKMNP-Z])(?![A-Z0-9])/g)) {
+      const old = head.length === 1, k = old ? OLD.indexOf(head) : NEW.indexOf(head);
+      if (check(old ? k : 5 + k, seed) === ch) return { code: `${head}-${seed}${ch}`, mode: old ? Math.max(0, k - 1) : k, grade: old ? k : k + 1, seed };
     }
     return null;
   };
   let random = Math.random;
-  const seeded = (level, seed) => { // mulberry32
-    let a = ([...seed].reduce((n, ch) => n * 31 + A.indexOf(ch), 0) + Math.imul(level + 1, 0x9E3779B9)) >>> 0;
+  const seeded = (grade, seed) => { // mulberry32
+    let a = ([...seed].reduce((n, ch) => n * 31 + A.indexOf(ch), 0) + Math.imul(grade + 1, 0x9E3779B9)) >>> 0;
     return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   };
   const shuffle = a => { for (let i = a.length; i-- > 1;) { const j = random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -195,9 +204,22 @@ const engine = function () {
   const pack = (sol, fixed) => sol.map((t, i) => { const l = String.fromCharCode(97 + K.indexOf(t)); return fixed[i] ? l.toUpperCase() : l; }).join('');
   const unpack = s => ({ sol: [...s].map(l => K[l.toLowerCase().charCodeAt(0) - 97]), fixed: [...s].map(l => l < 'a') });
 
+  // One at a Time: a finished board, then the order in which its spaces give up their tiles (a to s).
+  // So a layout that satisfies every tile always exists.
+  const deal = () => {
+    for (;;) {
+      const sol = solve(Array(19).fill(null), Object.fromEntries(K.map(t => [t, T[t].box])), 1, { n: 0, cap: 4000 }, true)[0];
+      if (sol && new Set(sol).size >= 8) return `${pack(sol, [])}:${shuffle([...sol.keys()]).map(i => String.fromCharCode(97 + i)).join('')}`;
+    }
+  };
+  const undeal = s => { const sol = unpack(s.slice(0, 19)).sol, tiles = [...s.slice(20)].map(l => sol[l.charCodeAt(0) - 97]); return { sol, tiles, max: score(sol) + 2 * BONUS }; };
+  const BONUS = 3; // points for each unused swap
+
   const generate = code => {
-    const { level, seed } = parse(code), [, lo, hi] = LEVELS[level];
-    random = seeded(level, seed);
+    const { mode, grade, seed } = parse(code);
+    random = seeded(grade, seed);
+    if (mode === ONE) return deal();
+    const [lo, hi] = GRADES[grade];
     for (;;) {
       const box = Object.fromEntries(K.map(t => [t, T[t].box]));
       const sol = solve(Array(19).fill(null), box, 1, { n: 0, cap: 4000 }, true)[0];
@@ -212,31 +234,39 @@ const engine = function () {
       if (loose.length >= lo && new Set(loose).size >= 4) return pack(sol, b);
     }
   };
-  return { T, K, P, N, LEVELS, broken, solve, tally, pack, unpack, generate, newCode, parse };
+  return { T, K, P, N, MODES, ONE, GRADES, BONUS, broken, happy, score, undeal, solve, tally, pack, unpack, generate, newCode, parse };
 };
 /*ENGINE-END*/
-const E = engine(), { T, K, P, N, LEVELS } = E;
+const E = engine(), { T, K, P, N, MODES, ONE } = E;
 // Ready-made puzzles as [code, puzzle text], so the first one shows at once.
-const STARTERS = [[["E-XBA9KPP","GkHfcJHCBaDHaeBCAbA"],["E-B4N35UN","MlAhLANHLaGIAcfGBCa"],["E-3ZEG4B8","mlAhLAHHnAaHIGFcAcB"],["E-9TQUBZ3","eBbBBNACBGIAacFgbcA"],["E-QK4V35C","AEBkBbjHJAdAHdCAaBa"],["E-4RVWW4P","KhhJMLAAdlAACbAhcAH"]],[["M-V55JJM6","EBCBbfACngcDAIABaaa"],["M-WZARH3E","bdCAdaBHhCBBIfEBaCb"],["M-843CMS3","EbAbBmHblLlHaAAAHhI"],["M-G56WUHC","aMHCllhBjaahBDHHCaA"],["M-R47R7X6","EBkbbjhCGDaHaFCJCbD"],["M-M6UAC3A","MhhLLKjaAaDacDBcBaC"]],[["H-XH8CUWP","hdChkBAaFjAiCcDjbAb"],["H-HNWQC5D","NGaigFCHhKcbaCjaBdA"],["H-J53YS45","lLAaAkjAgHDbCfHcbcA"],["H-2K2D5B5","AgAHlfchlAcBKAbajDC"],["H-SWMZ2V8","NkhGIJHBFaDhccbcAda"],["H-QCA76W5","FHHccJhabadaAaBcLLA"]],[["X-CHBC8JS","KnIjhgGadHfabcCcaAb"],["X-MES8XDA","kinJhAgadHfbbCCcaBa"],["X-RKW5JQZ","mhHllkJaAaDahhCbHdb"],["X-DVQTPBU","bCabjnijdAghAcFHbcA"],["X-FZH3WJT","NhhGiJJafadaccBcBDb"],["X-243MAMY","FJaCcdDaBaBcEbaabai"]],[["S-AFPA9CE","dcbbnalBgiAlcfGAaCb"],["S-XMRKMC2","ihHjggKAdfajBCcdafb"],["S-UTF4DV4","khhjdgIabcfAaLAcLab"],["S-7FKJT9R","nGDifcbaJcaadbahCah"],["S-HUFCX3G","akhgajHFcjdhCbBCaaa"],["S-FVPZ9UX","mlahLabhjABeJdCbabd"]]];
+const STARTERS = [[["EA-ASVBEW6","JcBaDaLAfBlACcaibDJ"],["EA-D7K2FHG","KnIHjGGhDaFBCbcCAaa"],["EA-7CNZ8FV","BMHLllHaaaakCCDJbaB"],["EA-FRPXPSB","JaBDkFcBcHcAAhabiHA"],["EA-T5YJDBH","abaJDNICbcGAAaFHbCh"],["EA-9NZCC2W","BGbjAFDdBcCaCfBBagA"]],[["ME-TGDK3MJ","HadHKCbaGjdAcfahBCH"],["ME-QD2MKVQ","haChAbjdcEDAbbbCbAA"],["ME-YBQH2HG","HkaHjlLhdAIAcBaHaCh"],["ME-5T87H28","iLlGAAafCcBBcbbaaEB"],["ME-RNS5KGD","EbBbbCfddAAcCBlbaLa"],["ME-XURR8DG","iGAGaFDhfccbHcbAAaA"]],[["HA-MX9SP8Y","HhaifCjAlcbdlABCaBa"],["HA-9PSBNSX","KhhjNIhAdghABcfaabC"],["HA-E55U59W","mLahlabhAgdBgfCBbCa"],["HA-QNW4V8N","acBkhdnjAHGIdCfabbc"],["HA-EUZZDGF","aBNjAgiDcCfhBbchada"],["HA-EEN7NJR","kGBhjfChdACacbebaBA"]],[["EX-RNDESHR","nBdiGckafAjhccDHbba"],["EX-C5UJGEF","laClAbJaIgdaAgfcacb"],["EX-3GTCCWF","EbbbbgdaNFcAigcbhha"],["EX-WA5J2N3","NhKgIhjAfgdaccbCbab"],["EX-85KGZJU","IkhjjGhadAfacBccDbb"],["EX-385RU6M","aFHDcchbfbaabcLabaL"]],[["AT-WA737EB","jhhdacjbcbdafblacal:cfbdpigosarejlkqmhn"],["AT-J98ACXC","dkhcbjhaldaalacblac:jefbrkdlhimaqogscpn"],["AT-HD3RXVB","knihjgghadfadbcccab:mlnaihcqsprgokebjfd"],["AT-A69RHU8","imhhllhhaaahkacajdb:rifkalopmgsnjqebhcd"],["AT-8YRS3A3","ncaigbegfcbbcaabbab:kfmnbalpdqijsrgcohe"],["AT-SHFUH7Z","mlahlajhcabdfbaccaa:jmefhqnlobgrdkcaips"]]];
 
-const $ = id => document.getElementById(id), KEY = 'wild-neighbours-1';
-let S, sel = null, peek = null, last = -1, busy = false;
-// S.games[level] = { c: code, p: puzzle text, b: loose tiles by space, h: undo history, hints, ms: time spent,
-//                    end: '' | 'solved' | 'shown', seen: solution was shown, late: timed only from the update that added the timer }
-const game = ([c, p]) => ({ c, p, b: Array(19).fill(null), h: [], hints: 0, ms: 0, end: '' });
-const okGame = g => g && /^[a-nA-N]{19}$/.test(g.p) && Array.isArray(g.b) && g.b.length === 19 && g.b.every(t => t === null || T[t]) && Array.isArray(g.h);
+const $ = id => document.getElementById(id), KEY = 'wild-neighbours-2', KEY1 = 'wild-neighbours-1';
+let S, sel = null, peek = null, last = -1, busy = false, perfect = false;
+// S = { v: 2, level: open tab, done: puzzles solved per tab, games: one per tab, best: { s, m } best first try, plays: { code: times started } }
+// A puzzle:       { c: code, p: puzzle text, b: loose tiles by space, h: undo history, hints, ms: time spent,
+//                   end: '' | 'solved' | 'shown', seen: solution was shown, late: timed only from the update that added the timer }
+// One at a Time:  { c, p: deal text, b: tiles by space, n: tiles placed, swaps: left, turn: how often this code was started, end: '' | 'done' }
+const game = ([c, p]) => ({ c, p, b: Array(19).fill(null), ...(p.length > 19 ? { n: 0, swaps: 2, turn: 0, end: '' } : { h: [], hints: 0, ms: 0, end: '' }) });
+const okBoard = b => Array.isArray(b) && b.length === 19 && b.every(t => t === null || T[t]);
+const okGame = (g, l) => g && okBoard(g.b) && (l === ONE
+  ? /^[a-n]{19}:[a-s]{19}$/.test(g.p) && new Set(g.p.slice(20)).size === 19 && g.n === g.b.filter(Boolean).length && g.swaps >= 0 && g.swaps <= 2
+  : /^[a-nA-N]{19}$/.test(g.p) && Array.isArray(g.h));
 const starter = l => game(STARTERS[l][Math.random() * STARTERS[l].length | 0]);
 const restore = (g, l) => {
-  if (!okGame(g)) return starter(l);
+  if (!okGame(g, l)) return starter(l);
+  if (l === ONE) return E.parse(g.c)?.mode === ONE ? g : starter(l);
   if (g.c === undefined) { // saved before codes and the timer existed
     if (!g.end && !g.h.length && !g.b.some(Boolean)) return starter(l);
     g.c = ''; g.late = true; g.ms = g.end === 'solved' ? null : 0;
   }
-  if (E.parse(g.c)?.level !== l) g.c = '';
+  if (E.parse(g.c)?.mode !== l) g.c = '';
   if (g.ms !== null && !(g.ms >= 0)) g.ms = 0;
   return g;
 };
-const load = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
+const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+// The first version had another Easy. Its Medium, Hard, Expert and Master are now tabs 0 to 3.
+const upgrade = s => !s || s.v === 2 ? s : { v: 2, level: Math.max(0, (s.level || 0) - 1), done: (s.done || []).slice(1, 5), games: (s.games || []).slice(1, 5) };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 
 // ---- puzzles, made in the background ----
@@ -262,7 +292,7 @@ const clock = () => {
   const now = performance.now();
   if (run) run.ms += Math.min(now - since, 10000); // it ticks every 5 s, so a longer gap means the device slept
   since = now;
-  run = !busy && !G().end && document.visibilityState === 'visible' ? G() : null;
+  run = !busy && S.level !== ONE && !G().end && document.visibilityState === 'visible' ? G() : null;
 };
 const time = ms => { const s = Math.floor(ms / 1000), m = Math.floor(s / 60), two = n => String(n).padStart(2, '0'); return m < 60 ? `${m}:${two(s % 60)}` : `${Math.floor(m / 60)}:${two(m % 60)}:${two(s % 60)}`; };
 const result = g => {
@@ -301,16 +331,55 @@ const hint = () => {
 };
 const swapIn = async (l, puzzle) => { // puzzle: a function that gives a promise of [code, puzzle text]
   if (busy) return;
-  busy = true; clock(); S.level = l; sel = peek = null; draw();
+  busy = true; clock(); S.level = l; sel = peek = null; perfect = false; draw();
   S.games[l] = game(await puzzle()); busy = false; last = -1; clock(); save(); draw();
 };
 const fresh = () => swapIn(S.level, () => nextPuzzle(S.level));
-const goLevel = l => { clock(); S.level = l; clock(); sel = peek = null; save(); draw(); order(l); };
+const goLevel = l => { clock(); S.level = l; clock(); sel = peek = null; perfect = false; save(); draw(); order(l); };
+
+// ---- One at a Time ----
+// sel: { cell } = the current tile is previewed there; { swap: true, a, b } = swapping, with the spaces picked so far.
+const deal = g => E.undeal(g.p);
+const ended = g => {
+  g.end = 'done'; sel = null;
+  const s = total(g), m = deal(g).max;
+  if (g.turn === 1 && (!S.best || s / m > S.best.s / S.best.m)) S.best = { s, m };
+};
+const total = g => E.score(g.b) + (g.end ? g.swaps * E.BONUS : 0);
+const tapOne = i => {
+  const g = G();
+  if (g.end || (g.b[i] && !sel?.swap)) { sel = null; peek = (perfect || g.b[i]) && peek !== i ? i : null; return draw(); }
+  peek = null;
+  if (sel?.swap) {
+    if (!g.b[i]) return say('Swaps are for two tiles already on the board.');
+    if (sel.a === i) sel = { swap: true };
+    else if (sel.a == null) sel.a = i;
+    else if (sel.b === i) {
+      [g.b[sel.a], g.b[i]] = [g.b[i], g.b[sel.a]]; g.swaps--; last = i; sel = null;
+      if (g.n === 19 && !g.swaps) ended(g);
+      save();
+    } else if (g.b[i] === g.b[sel.a]) return say(`Both are ${T[g.b[i]].n.toLowerCase()} tiles, so a swap would change nothing. Pick another.`);
+    else sel.b = i;
+  } else if (g.n < 19) {
+    if (sel?.cell !== i) sel = { cell: i };
+    else {
+      g.b[i] = deal(g).tiles[g.n]; last = i; sel = null;
+      if (!g.n++) { // the first tile starts an attempt
+        g.turn = (S.plays[g.c] || 0) + 1; delete S.plays[g.c]; S.plays[g.c] = g.turn;
+        const codes = Object.keys(S.plays); if (codes.length > 300) delete S.plays[codes[0]];
+      }
+      if (g.n === 19 && !g.swaps) ended(g);
+      save();
+    }
+  }
+  draw();
+};
 
 // ---- words ----
 const some = (x, k, self) => k === 0 ? `no ${x === 'reed' ? 'reeds' : x}` : `at least ${k} ${x === self ? 'other ' : ''}${x}${k > 1 && x !== 'water' ? 's' : ''}`;
 const wants = t => T[t].req.length ? `needs ${T[t].req.map(([x, k]) => some(x, k, t)).join(' and ')} next to it` : 'has no requirements';
 const wrongs = (t, bad) => bad.map(([x, k]) => k ? `needs ${some(x, k, t)}` : `can't have ${x === 'reed' ? 'reeds' : x} next to it`).join(' and ');
+const points = n => `${n} point${n === 1 ? '' : 's'}`;
 const say = (text, cls = '') => { $('say').textContent = text; $('say').className = cls; };
 
 // ---- drawing ----
@@ -332,62 +401,114 @@ const tile = (t, x, y, { bad = [], lock } = {}) => {
     + (lock ? `<text x="${x + 31}" y="${y - 12}" font-size="13">🔒</text>` : '');
 };
 const housing = P.map(p => `<polygon points="${hex(X(p), Y(p))}"/>`).join('');
-const draw = () => {
-  const focus = document.activeElement?.id, v = view(), { g, b, fixed } = v, bad = b.map((_, i) => E.broken(b, i)), target = !g.end && (sel?.tile || (sel && b[sel.cell]));
+const mini = (t, ring) => `<svg viewBox="0 0 100 87" aria-hidden="true">${tile(t, 50, 43.5)}${ring ? `<polygon points="${hex(50, 43.5, 46)}" fill="none" stroke="#ffd23f" stroke-width="7" stroke-linejoin="round"/>` : ''}</svg>`;
+// cell(i) gives { t: tile, fixed, bad: broken requirements, on: selected, open: can take the tile, ghost: preview }
+const paint = cell => {
   $('board').innerHTML = `<g fill="#0d2a21" stroke="#0d2a21" stroke-width="30" stroke-linejoin="round" transform="translate(0 3)" opacity=".5">${housing}</g><g fill="#2f6a55" stroke="#2f6a55" stroke-width="28" stroke-linejoin="round">${housing}</g><g fill="#1d4a3c" stroke="#1d4a3c" stroke-width="16" stroke-linejoin="round">${housing}</g>`
     + P.map((p, i) => {
-      const x = X(p), y = Y(p), t = b[i], on = sel?.cell === i || peek === i;
-      const edge = on ? ['#ffd23f', 6] : bad[i].length ? ['#ff5240', 5] : target && !t ? ['#ffd23f', 2.5] : t && !fixed[i] ? ['#fff', 2.5] : ['none', 0];
-      const label = `Column ${p.c + 1}, space ${p.r + 1}: ${t ? T[t].n + (fixed[i] ? ', fixed' : '') + (bad[i].length ? ', ' + wrongs(t, bad[i]) : '') : 'empty'}`;
-      return `<g id="c${i}" class="c${fixed[i] ? ' fix' : ''}${last === i ? ' new' : ''}" role="button" tabindex="0" aria-label="${label}"${on ? ' aria-pressed="true"' : ''}><polygon points="${hex(x, y, 48.5)}" fill="#12342a"/>`
-        + (t ? tile(t, x, y, { bad: bad[i], lock: fixed[i] }) : `<polygon points="${hex(x, y, 42)}" fill="#19443700" stroke="#3f7a64" stroke-width="2"/>`)
-        + `<polygon class="edge" points="${hex(x, y, 45.5)}" fill="none" stroke="${edge[0]}" stroke-width="${edge[1]}" stroke-linejoin="round"/></g>`;
+      const x = X(p), y = Y(p), { t, fixed, bad, on, open, ghost } = cell(i);
+      const edge = on ? ['#ffd23f', 6] : bad.length ? ['#ff5240', 5] : open ? [open === 'soft' ? '#7fb89c' : '#ffd23f', 2.5] : t && !fixed ? ['#fff', 2.5] : ['none', 0];
+      const label = `Column ${p.c + 1}, space ${p.r + 1}: ${t ? T[t].n + (fixed ? ', fixed' : '') + (ghost ? ', preview' : '') + (bad.length ? ', ' + wrongs(t, bad) : '') : 'empty'}`;
+      return `<g id="c${i}" class="c${fixed ? ' fix' : ''}${last === i ? ' new' : ''}" role="button" tabindex="0" aria-label="${label}"${on ? ' aria-pressed="true"' : ''}><polygon points="${hex(x, y, 48.5)}" fill="#12342a"/>`
+        + (t ? `<g${ghost ? ' opacity=".8"' : ''}>${tile(t, x, y, { bad, lock: fixed })}</g>` : `<polygon points="${hex(x, y, 42)}" fill="none" stroke="#3f7a64" stroke-width="2"/>`)
+        + `<polygon class="edge" points="${hex(x, y, 45.5)}" fill="none" stroke="${edge[0]}" stroke-width="${edge[1]}"${ghost ? ' stroke-dasharray="11 7"' : ''} stroke-linejoin="round"/></g>`;
     }).join('');
+};
+const draw = () => {
+  const focus = document.activeElement?.id, one = S.level === ONE && !busy;
+  $('levels').innerHTML = MODES.map((n, i) => `<button id="l${i}" aria-pressed="${i === S.level}">${n}</button>`).join('');
+  for (const id of ['undo', 'hint']) $(id).hidden = S.level === ONE;
+  $('swap').hidden = $('finish').hidden = S.level !== ONE || (one && !!G().end);
+  $('solve').hidden = S.level === ONE && !(one && G().end);
+  $('acts').className = S.level === ONE && !(one && G().end) ? 'acts four' : 'acts';
+  $('solve').textContent = S.level !== ONE ? 'Solution' : perfect ? 'My layout' : 'Perfect layout';
+  $('reset').textContent = S.level === ONE ? 'Restart' : 'Reset';
+  $('fresh').disabled = $('enter').disabled = busy; $('fresh').textContent = 'New';
+  const c = busy ? '' : G().c;
+  $('code').textContent = busy ? '…' : c || 'No code for this one'; $('code').className = c ? '' : 'none';
+  $('copy').disabled = !c;
+  if (busy) {
+    paint(() => ({ bad: [] })); $('tray').innerHTML = ''; $('tray').hidden = false; $('count').textContent = '';
+    for (const id of ['undo', 'hint', 'reset', 'solve', 'swap', 'finish']) $(id).disabled = true;
+    say('Making the puzzle…');
+  } else (one ? drawOne : drawPuzzle)();
+  last = -1;
+  if (focus && document.activeElement?.id !== focus) $(focus)?.focus({ preventScroll: true });
+};
+const drawOne = () => {
+  const g = G(), { sol, tiles, max } = deal(g), now = tiles[g.n], b = perfect ? sol : g.b.slice(), marked = [];
+  if (sel?.cell != null) { b[sel.cell] = now; marked.push(sel.cell); }
+  if (sel?.swap) { if (sel.b != null) [b[sel.a], b[sel.b]] = [b[sel.b], b[sel.a]]; marked.push(sel.a, sel.b); }
+  const bad = b.map((_, i) => E.broken(b, i)), preview = sel?.cell ?? sel?.b;
+  paint(i => ({ t: b[i], bad: bad[i], on: marked.includes(i) || peek === i, open: !g.end && (sel?.swap ? b[i] && sel.b == null : !b[i] && now && 'soft'), ghost: preview != null && marked.includes(i) }));
+  $('tray').hidden = !now || perfect;
+  $('tray').className = 'queue';
+  $('tray').innerHTML = now ? [now, ...tiles.slice(g.n + 1, g.n + 3)].map((t, k) => `<div class="t" id="q${k}">${mini(t, !k)}<span>${k ? (k > 1 ? 'Then' : 'Next') : 'Place now'}<br>${points(T[t].pts)}</span></div>`).join('') : '';
+  $('swap').disabled = !g.swaps || g.n < 2; $('swap').textContent = sel?.swap ? 'Cancel swap' : `Swap (${g.swaps})`;
+  $('finish').disabled = g.n < 19; $('reset').disabled = !g.n; $('solve').disabled = false;
+  const score = total(g), good = b.filter((_, i) => E.happy(b, i)).length;
+  const best = S.best ? ` · Best first try: ${S.best.s} of ${S.best.m}` : '';
+  $('count').textContent = g.end ? `${good} of 19 tiles satisfied${g.turn > 1 ? ` · Attempt ${g.turn}` : ''}${best}` : `${g.n} of 19 placed · ${points(score)} so far${g.turn > 1 ? ` · Attempt ${g.turn}` : ''}${best}`;
+  const about = i => `${T[b[i]].e} ${T[b[i]].n} ${bad[i].length ? wrongs(b[i], bad[i]) : wants(b[i])}.`;
+  if (peek != null && b[peek]) say(about(peek), bad[peek].length ? 'bad' : '');
+  else if (perfect) say(`One perfect layout: all 19 tiles satisfied, for ${max} points with both swaps unused.`);
+  else if (g.end) say(score === max ? `Perfect! ${max} of ${max} points.` : `${score} of ${max} points${g.swaps ? `, with ${g.swaps * E.BONUS} for unused swaps` : ''}.`, 'win');
+  else if (sel?.swap) say(sel.a == null ? 'Tap the first tile to swap.' : sel.b == null ? `Swap the ${T[b[sel.a]].n.toLowerCase()} with which tile?` : `That makes ${points(E.score(b))} on the board, from ${E.score(g.b)}. Tap the same tile again to swap.`);
+  else if (sel) say(`${about(sel.cell)} Tap again to place it.`, bad[sel.cell].length ? 'bad' : '');
+  else if (!now) say(`All placed. Use ${g.swaps > 1 ? 'a swap' : 'your last swap'}, or finish and get ${points(g.swaps * E.BONUS)} for ${g.swaps > 1 ? 'both' : 'it'}.`);
+  else if (!g.n) say(`Place 19 tiles one at a time. ${T[now].e} ${T[now].n} is first and ${wants(now)}.`);
+  else if (bad[last]?.length) say(about(last), 'bad');
+  else say(`${T[now].e} ${T[now].n} ${wants(now)}.`);
+};
+const drawPuzzle = () => {
+  const v = view(), { g, b, fixed } = v, bad = b.map((_, i) => E.broken(b, i)), target = !g.end && (sel?.tile || (sel && b[sel.cell]));
+  paint(i => ({ t: b[i], fixed: fixed[i], bad: bad[i], on: sel?.cell === i || peek === i, open: target && !b[i] }));
   const rest = left(v);
-  $('tray').hidden = !!g.end;
-  $('tray').innerHTML = rest.map(([t, n]) => `<button class="t${sel?.tile === t ? ' on' : ''}" id="t-${t}" aria-label="${T[t].n}, ${n} left, ${wants(t)}" aria-pressed="${sel?.tile === t}"${n && !g.end ? '' : ' disabled'}><svg viewBox="0 0 100 87" aria-hidden="true">${tile(t, 50, 43.5)}${sel?.tile === t ? `<polygon points="${hex(50, 43.5, 46)}" fill="none" stroke="#ffd23f" stroke-width="7" stroke-linejoin="round"/>` : ''}</svg><b>${n}</b></button>`).join('')
+  $('tray').hidden = !!g.end; $('tray').className = '';
+  $('tray').innerHTML = rest.map(([t, n]) => `<button class="t${sel?.tile === t ? ' on' : ''}" id="t-${t}" aria-label="${T[t].n}, ${n} left, ${wants(t)}" aria-pressed="${sel?.tile === t}"${n && !g.end ? '' : ' disabled'}>${mini(t, sel?.tile === t)}<b>${n}</b></button>`).join('')
     + (sel?.cell != null && b[sel.cell] ? `<button id="back">Put ${T[b[sel.cell]].n.toLowerCase()} back</button>` : '');
-  $('levels').innerHTML = LEVELS.map(([n], i) => `<button id="l${i}" aria-pressed="${i === S.level}">${n}</button>`).join('');
-  $('undo').disabled = busy || !g.h.length || g.end === 'solved';
-  $('reset').disabled = busy || !!g.end || !g.b.some(Boolean);
-  $('hint').disabled = $('solve').disabled = busy || !!g.end;
-  $('fresh').disabled = busy; $('fresh').textContent = 'New';
+  $('undo').disabled = !g.h.length || g.end === 'solved';
+  $('reset').disabled = !!g.end || !g.b.some(Boolean);
+  $('hint').disabled = $('solve').disabled = !!g.end;
   const total = fixed.filter(f => !f).length, placed = g.b.filter(Boolean).length, at = peek ?? sel?.cell, first = bad.findIndex(x => x.length);
-  $('count').textContent = `${placed} of ${total} tiles placed · ${LEVELS[S.level][0]} solved: ${S.done[S.level]}`;
-  $('code').textContent = busy ? '…' : g.c || 'No code for this one'; $('code').className = g.c ? '' : 'none';
-  $('copy').disabled = busy || !g.c; $('enter').disabled = busy;
-  if (busy) say('Making the puzzle…');
-  else if (sel?.tile) say(`${T[sel.tile].e} ${T[sel.tile].n} ${wants(sel.tile)}.`);
+  $('count').textContent = `${placed} of ${total} tiles placed · ${MODES[S.level]} solved: ${S.done[S.level]}`;
+  if (sel?.tile) say(`${T[sel.tile].e} ${T[sel.tile].n} ${wants(sel.tile)}.`);
   else if (at != null && b[at]) say(`${T[b[at]].e} ${T[b[at]].n} ${bad[at].length ? wrongs(b[at], bad[at]) : wants(b[at])}.`, bad[at].length ? 'bad' : '');
   else if (at != null) say('Now pick a tile for this space.');
   else if (g.end === 'solved') say(result(g), 'win');
   else if (g.end) say('Here is the solution. Undo takes you back.');
   else if (first >= 0) say(`${T[b[first]].e} ${T[b[first]].n} ${wrongs(b[first], bad[first])}.`, 'bad');
   else say(placed ? 'So far, so good. Keep going.' : 'Pick a tile, then tap a space.');
-  last = -1;
-  if (focus && document.activeElement?.id !== focus) $(focus)?.focus({ preventScroll: true });
 };
 
 // ---- events ----
+const tap = i => S.level === ONE ? tapOne(i) : tapCell(i);
 const cellOf = e => { const c = e.target.closest?.('.c'); return c ? +c.id.slice(1) : -1; };
-$('board').addEventListener('click', e => { const i = cellOf(e); if (i >= 0 && !busy) tapCell(i); });
-$('board').addEventListener('keydown', e => { const i = cellOf(e); if (i >= 0 && !busy && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tapCell(i); } });
+$('board').addEventListener('click', e => { const i = cellOf(e); if (i >= 0 && !busy) tap(i); });
+$('board').addEventListener('keydown', e => { const i = cellOf(e); if (i >= 0 && !busy && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tap(i); } });
 $('tray').addEventListener('click', e => {
   const k = e.target.closest('button'); if (!k || busy) return;
   if (k.id === 'back') { const i = sel.cell; change(b => { b[i] = null; }); } else tapTile(k.id.slice(2));
 });
 $('levels').addEventListener('click', e => { const k = e.target.closest('button'); if (!k || busy) return; goLevel(+k.id.slice(1)); });
 $('undo').onclick = () => { clock(); const g = G(); g.b = g.h.pop(); g.end = ''; sel = peek = null; clock(); save(); draw(); };
-$('reset').onclick = () => change(b => b.fill(null));
-$('hint').onclick = hint;
-$('solve').onclick = () => { clock(); const v = view(); v.g.end = 'shown'; v.g.seen = true; change(b => v.sol.forEach((t, i) => { if (!v.fixed[i]) b[i] = t; })); };
-let armed = 0;
-$('fresh').onclick = () => {
-  const g = G();
-  if (g.end || !g.b.some(Boolean) || Date.now() - armed < 4000) { armed = 0; return fresh(); }
-  armed = Date.now(); $('fresh').textContent = 'Sure?'; say('Tap again to drop this puzzle and get a new one.');
-  setTimeout(() => { if (armed && Date.now() - armed >= 4000) { armed = 0; draw(); } }, 4050);
+// Buttons that throw a game away ask for a second tap within 4 seconds.
+let armed = { at: 0 };
+const sure = (id, needed, text, go) => {
+  if (!needed || (armed.id === id && Date.now() - armed.at < 4000)) { armed = { at: 0 }; return go(); }
+  draw(); const mine = armed = { id, at: Date.now() }; $(id).textContent = 'Sure?'; say(text);
+  setTimeout(() => { if (armed === mine) { armed = { at: 0 }; draw(); } }, 4050);
 };
+$('reset').onclick = () => {
+  if (S.level !== ONE) return change(b => b.fill(null));
+  const g = G();
+  sure('reset', !g.end, 'Tap again to start over with the same tiles. It counts as a new attempt.', () => { S.games[ONE] = game([g.c, g.p]); sel = peek = null; perfect = false; save(); draw(); });
+};
+$('swap').onclick = () => { sel = sel?.swap ? null : { swap: true }; peek = null; draw(); };
+$('finish').onclick = () => { ended(G()); peek = null; save(); draw(); };
+$('hint').onclick = hint;
+$('solve').onclick = () => { if (S.level === ONE) { perfect = !perfect; peek = null; return draw(); } clock(); const v = view(); v.g.end = 'shown'; v.g.seen = true; change(b => v.sol.forEach((t, i) => { if (!v.fixed[i]) b[i] = t; })); };
+$('fresh').onclick = () => { const g = G(); sure('fresh', !g.end && g.b.some(Boolean), 'Tap again to drop this one and get a new one.', fresh); };
 // ---- puzzle codes ----
 let copied = 0;
 $('copy').onclick = async () => {
@@ -405,10 +526,10 @@ const ask = () => { replace = ''; tell(''); $('typed').value = ''; $('ask').show
 const play = () => {
   const c = E.parse($('typed').value);
   if (!c) { replace = ''; return tell($('typed').value.trim() ? "That code doesn't work. Check it for a typo, or copy it again." : 'Paste or type a code first.'); }
-  const g = S.games[c.level], name = LEVELS[c.level][0];
-  if (g.c === c.code && !g.end) { $('ask').close(); return goLevel(c.level); } // already on it: keep the tiles and the time
-  if (!g.end && g.b.some(Boolean) && replace !== c.code) { replace = c.code; return tell(`This replaces your unfinished ${name} puzzle.`, 'Replace it'); }
-  $('ask').close(); swapIn(c.level, () => make(c.code));
+  const g = S.games[c.mode];
+  if (g.c === c.code && !g.end) { $('ask').close(); return goLevel(c.mode); } // already on it: keep the tiles and the time
+  if (!g.end && g.b.some(Boolean) && replace !== c.code) { replace = c.code; return tell(`This replaces your unfinished ${MODES[c.mode]} ${c.mode === ONE ? 'game' : 'puzzle'}.`, 'Replace it'); }
+  $('ask').close(); swapIn(c.mode, () => make(c.code));
 };
 $('enter').onclick = ask; $('play').onclick = play; $('no').onclick = () => $('ask').close();
 $('typed').addEventListener('input', () => { if (replace || $('oops').textContent) { replace = ''; tell(''); } });
@@ -421,13 +542,14 @@ $('shut').onclick = () => $('help').close();
 $('help').onclick = e => { if (e.target === $('help')) $('help').close(); };
 addEventListener('keydown', e => {
   if (e.key === 'Escape' && !document.querySelector('dialog[open]') && (sel || peek != null)) { sel = peek = null; draw(); }
-  if ((e.ctrlKey || e.metaKey) && e.key === 'z' && !document.querySelector('dialog[open]') && !$('undo').disabled) { e.preventDefault(); $('undo').click(); }
+  if ((e.ctrlKey || e.metaKey) && e.key === 'z' && !document.querySelector('dialog[open]') && !$('undo').hidden && !$('undo').disabled) { e.preventDefault(); $('undo').click(); }
 });
-$('guide').innerHTML = K.map(t => `<li><i>${T[t].e}</i><span><b>${T[t].n}</b> ${wants(t)}.</span></li>`).join('');
+$('guide').innerHTML = K.map(t => `<li><i>${T[t].e}</i><span><b>${T[t].n}</b> ${wants(t)}. <small>${points(T[t].pts)}</small></span></li>`).join('');
 
 const start = d => {
-  const s = d?.games ? d : load() || {};
-  S = { level: LEVELS[s.level] ? s.level : 0, done: LEVELS.map((_, i) => +s.done?.[i] || 0), games: LEVELS.map((_, i) => restore(s.games?.[i], i)) };
+  const s = upgrade(d?.games ? d : read(KEY) || read(KEY1)) || {}, best = s.best;
+  S = { v: 2, level: MODES[s.level] ? s.level : 0, done: MODES.map((_, i) => +s.done?.[i] || 0), games: MODES.map((_, i) => restore(s.games?.[i], i)),
+    best: best?.s >= 0 && best.m > 0 ? { s: +best.s, m: +best.m } : null, plays: s.plays && typeof s.plays === 'object' ? s.plays : {} };
   clock(); save(); draw(); order(S.level);
   setInterval(() => { clock(); if (run) save(); }, 5000);
 };

@@ -2,8 +2,9 @@
 
 A single-player hexagon logic puzzle for the browser. Fill the 19 spaces so that every tile gets the neighbours it asks for.
 
-- Five levels with generated puzzles, each with exactly one solution
-- A code for every puzzle, so others can play the same one
+- Four levels with generated puzzles, each with exactly one solution
+- One at a Time: 19 tiles arrive one by one, and every satisfied tile scores points
+- A code for every puzzle, so others can play the same one. Codes from older versions still work
 - Works offline after the first visit, and can be added to the Home Screen
 
 There is no build step. GitHub Pages serves these files as they are. When you change a file, also change `VERSION` in `sw.js`, or returning visitors keep the old game.
